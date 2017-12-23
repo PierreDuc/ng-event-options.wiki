@@ -1,4 +1,4 @@
-# NgEventOptions Wiki
+# Wiki
 
 ## Getting started
 
