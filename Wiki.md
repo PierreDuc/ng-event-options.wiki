@@ -2,6 +2,17 @@
 
 ## Getting started
 
+### Prerequisites
+
+Depends on latest Angular
+
+    "dependencies": {
+      "@angular/common": ">=5.0.0",
+      "@angular/core": ">=5.0.0"
+    }
+
+### Installation
+
 To install the module using `npm` use:
 
     npm install ng-event-options@latest
@@ -11,6 +22,8 @@ The module is bundled using [ng-packagr](https://github.com/dherges/ng-packagr) 
 * FESM2015
 * FESM5
 * UMD
+
+### Importing
 
 If you are using the [angular-cli](https://github.com/angular/angular-cli/), all you need to do is install and import the `NgEventOptions` module in your `AppModule` and you are good to go:
 
