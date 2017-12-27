@@ -40,6 +40,8 @@ If you are using the [angular-cli](https://github.com/angular/angular-cli/), all
 
 To use the `EventManager` which comes with this module, you have to bind an event like you are used to, add a dot (`.`), and state your desired options after. Case is relevant, the order is not and everything defaults to `false`. As long as it makes sense you can use all the options together, apart from the `preventDefault` and `passive`, because this natively throws an error.
 
+### Options
+
 * p (creates a [passive](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#Improving_scrolling_performance_with_passive_listeners) event)
 * c (captures the event in the [capture](https://www.w3.org/TR/DOM-Level-3-Events/#event-flow) phase)
 * o (after firing the event once, the listener will be removed)
@@ -48,3 +50,26 @@ To use the `EventManager` which comes with this module, you have to bind an even
 * d (preventing default browser behaviour using [`preventDefault`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault)
 * b (only add listener when current environment is a [browser](https://angular.io/api/common/isPlatformBrowser) for usage in [Angular Universal](https://github.com/angular/universal))
 * \* (forces the usage of the `ngEventOptions` EventManager)
+
+### Examples
+
+    <button (mousedown.pcon)="onClick($event)">Click</button>
+
+This will create a `mousedown` event on the button which is passive (`p`), will be fired on the capture (`c`) phase, will only be fired once (`o`), and is running outside the `ngZone` (`n`) .
+
+    <div (mousedown.sn)="undefined"></div>
+
+This creates an event which prevents bubbling up the `DOM` on `mousedown`
+
+### Quirks
+
+To add a `keydown`, `keyup`, `keypress` event with just one event option, you have to use the `*` `ForceSymbol`:
+
+(these are all valid)
+
+    <input (keydown.p*)="onKeyDown($event)">
+    <input (keyup.o*)="onKeyUp($event)">
+    <input (keypress.*d)="onKeyPress($event)">
+    <input (keydown.pc)="onKeyDown($event)">
+    
+This is to prevent collision with the native Angular keymapping event handling
