@@ -51,15 +51,28 @@ To use the `EventManager` which comes with this module, you have to bind an even
 * b (only add listener when current environment is a [browser](https://angular.io/api/common/isPlatformBrowser) for usage in [Angular Universal](https://github.com/angular/universal))
 * \* (forces the usage of the `ngEventOptions` EventManager)
 
+### Operators
+
+* th[time = 50, immediate = 0] (throttles the event for the given time. Set immediate to start on the leading edge.
+* db[time = 50, immediate = 0] (debounces the event for the given time. Set immediate to start on the leading edge.
+
 ### Examples
 
     <button (mousedown.pcon)="onClick($event)">Click</button>
 
 This will create a `mousedown` event on the button which is passive (`p`), will be fired on the capture (`c`) phase, will only be fired once (`o`), and is running outside the `ngZone` (`n`) .
 
-    <div (mousedown.sn)="undefined"></div>
+    <div (mousedown.sn)="$event"></div>
 
 This creates an event which prevents bubbling up the `DOM` on `mousedown`
+
+    <div (mousemove.p|th[100])="onMouseMove($event)"></div>
+
+This will create the event in passive mode, and only fire it after `100ms`
+
+    <div (mousemove.*|db[100,1])="onMouseMove($event)"></div>
+
+This will debounce the event with `100ms` and will fire immediately after first invocation 
 
 ### Quirks
 
