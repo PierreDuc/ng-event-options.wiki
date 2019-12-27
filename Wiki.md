@@ -15,13 +15,7 @@ Depends on latest Angular
 
 To install the module using `npm` use:
 
-    npm install ng-event-options@latest
-
-The module is bundled using [ng-packagr](https://github.com/dherges/ng-packagr) and is published with several module formats:
-
-* FESM2015
-* FESM5
-* UMD
+    npm i ng-event-options
 
 ### Importing
 
