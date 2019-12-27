@@ -53,8 +53,8 @@ To use the `EventManager` which comes with this module, you have to bind an even
 
 ### Operators
 
-* th[time = 50, immediate = 0] (throttles the event for the given time. Set immediate to start on the leading edge.
-* db[time = 50, immediate = 0] (debounces the event for the given time. Set immediate to start on the leading edge.
+* th{time = 50, immediate = 0} (throttles the event for the given time. Set immediate to start on the leading edge.
+* db{time = 50, immediate = 0} (debounces the event for the given time. Set immediate to start on the leading edge.
 
 ### Examples
 
@@ -66,11 +66,11 @@ This will create a `mousedown` event on the button which is passive (`p`), will 
 
 This creates an event which prevents bubbling up the `DOM` on `mousedown`
 
-    <div (mousemove.p|th[100])="onMouseMove($event)"></div>
+    <div (mousemove.p|th{100})="onMouseMove($event)"></div>
 
 This will create the event in passive mode, and only fire it after `100ms`
 
-    <div (mousemove.*|db[100,1])="onMouseMove($event)"></div>
+    <div (mousemove.*|db{100,1})="onMouseMove($event)"></div>
 
 This will debounce the event with `100ms` and will fire immediately after first invocation 
 
@@ -85,4 +85,4 @@ To add a `keydown`, `keyup`, `keypress` event with just one event option, you ha
     <input (keypress.*d)="onKeyPress($event)">
     <input (keydown.pc)="onKeyDown($event)">
     
-This is to prevent collision with the native Angular keymapping event handling
+This is to prevent collision with the native Angular key mapping event handling
