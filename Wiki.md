@@ -7,8 +7,8 @@
 Depends on latest Angular
 
     "dependencies": {
-      "@angular/common": ">=8.0.0",
-      "@angular/core": ">=8.0.0"
+      "@angular/common": "*",
+      "@angular/core": "*"
     }
 
 ### Installation
